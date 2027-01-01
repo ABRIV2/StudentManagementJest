@@ -71,8 +71,20 @@ describe("Student Management System", () => {
     expect(spy).toHaveBeenCalledWith("Hana");
   });
 
+  test("sends the correct notification message", () => {
+    const consoleSpy = jest.spyOn(console, "log")
+      .mockImplementation(() => {});
+
+    notifications.sendNotification("Abebe");
+
+    expect(consoleSpy).toHaveBeenCalledWith(
+      "Student Abebe has been added."
+    );
+  });
+
   test("fetches a student asynchronously", async () => {
     const student = { id: 3, name: "Dawit" };
+
     const api = {
       getStudent: jest.fn().mockResolvedValue(student)
     };
