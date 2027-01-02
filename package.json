@@ -1,8 +1,9 @@
+
 {
   "name": "studentmanagementjest",
   "version": "1.0.0",
   "description": "Student Management System using Jest",
-  "main": "index.js",
+  "main": "src/studentManager.js",
   "scripts": {
     "test": "jest"
   },
